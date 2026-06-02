@@ -31,3 +31,7 @@ build/
 
 ### VS Code ###
 .vscode/
+
+*.log
+env-backup-*.txt
+set-java*.ps1
