@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Barber System</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="shell">
+      <aside class="sidebar">
+        <div class="brand">
+          <span class="brand-mark">B</span>
+          <div>
+            <h1>Barber System</h1>
+            <p>Randevu ve salon yönetimi</p>
+          </div>
+        </div>
+
+        <nav class="nav" aria-label="Sayfa bolumleri">
+          <button class="nav-button active" data-view="dashboard" type="button">Panel</button>
+          <button class="nav-button" data-view="customers" type="button">Musteriler</button>
+          <button class="nav-button" data-view="employees" type="button">Calisanlar</button>
+          <button class="nav-button" data-view="operations" type="button">Islemler</button>
+          <button class="nav-button" data-view="appointments" type="button">Randevular</button>
+        </nav>
+
+        <div class="connection">
+          <span class="status-dot" id="statusDot"></span>
+          <span id="connectionText">API kontrol ediliyor</span>
+        </div>
+      </aside>
+
+      <main class="content">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">Salon operasyonlari</p>
+            <h2 id="pageTitle">Panel</h2>
+          </div>
+          <button class="refresh-button" id="refreshButton" type="button">Yenile</button>
+        </header>
+
+        <section class="view active" id="dashboard">
+          <div class="stats-grid">
+            <article class="stat-card">
+              <span>Musteri</span>
+              <strong id="customerCount">0</strong>
+            </article>
+            <article class="stat-card">
+              <span>Calisan</span>
+              <strong id="employeeCount">0</strong>
+            </article>
+            <article class="stat-card">
+              <span>Islem</span>
+              <strong id="operationCount">0</strong>
+            </article>
+            <article class="stat-card">
+              <span>Randevu</span>
+              <strong id="appointmentCount">0</strong>
+            </article>
+          </div>
+
+          <div class="dashboard-grid">
+            <section class="panel">
+              <div class="panel-heading">
+                <h3>Yeni randevu</h3>
+              </div>
+              <form id="appointmentFormDashboard" class="form compact-form">
+                <label>
+                  Tarih
+                  <input name="date" type="date" required />
+                </label>
+                <label>
+                  Musteri
+                  <select name="customerId" required></select>
+                </label>
+                <label>
+                  Calisan
+                  <select name="employeeId" required></select>
+                </label>
+                <label>
+                  Islem
+                  <select name="operationId" required></select>
+                </label>
+                <label class="full">
+                  Detay
+                  <textarea name="detail" rows="3" placeholder="Sac kesimi, sakal, notlar..." required></textarea>
+                </label>
+                <button class="primary-button" type="submit">Randevu Kaydet</button>
+              </form>
+            </section>
+
+            <section class="panel">
+              <div class="panel-heading">
+                <h3>Yaklasan randevular</h3>
+              </div>
+              <div class="list" id="recentAppointments"></div>
+            </section>
+          </div>
+        </section>
+
+        <section class="view" id="customers">
+          <div class="work-grid">
+            <section class="panel">
+              <div class="panel-heading">
+                <h3>Musteri ekle</h3>
+              </div>
+              <form id="customerForm" class="form">
+                <label>
+                  Ad soyad
+                  <input name="name" type="text" required />
+                </label>
+                <label>
+                  E-posta
+                  <input name="email" type="email" />
+                </label>
+                <label>
+                  Telefon
+                  <input name="phoneNumber" type="tel" />
+                </label>
+                <button class="primary-button" type="submit">Kaydet</button>
+              </form>
+            </section>
+            <section class="panel table-panel">
+              <div class="panel-heading">
+                <h3>Musteri listesi</h3>
+              </div>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Ad</th>
+                      <th>E-posta</th>
+                      <th>Telefon</th>
+                      <th></th>
+                    </tr>
+                  </thead>
+                  <tbody id="customersTable"></tbody>
+                </table>
+              </div>
+            </section>
+          </div>
+        </section>
+
+        <section class="view" id="employees">
+          <div class="work-grid">
+            <section class="panel">
+              <div class="panel-heading">
+                <h3>Calisan ekle</h3>
+              </div>
+              <form id="employeeForm" class="form">
+                <label>
+                  Ad soyad
+                  <input name="name" type="text" required />
+                </label>
+                <label>
+                  Uzmanlik
+                  <input name="specialty" type="text" required />
+                </label>
+                <label>
+                  Maas
+                  <input name="salary" type="number" min="0" step="0.01" required />
+                </label>
+                <button class="primary-button" type="submit">Kaydet</button>
+              </form>
+            </section>
+            <section class="panel table-panel">
+              <div class="panel-heading">
+                <h3>Calisan listesi</h3>
+              </div>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Ad</th>
+                      <th>Uzmanlik</th>
+                      <th>Maas</th>
+                      <th></th>
+                    </tr>
+                  </thead>
+                  <tbody id="employeesTable"></tbody>
+                </table>
+              </div>
+            </section>
+          </div>
+        </section>
+
+        <section class="view" id="operations">
+          <div class="work-grid">
+            <section class="panel">
+              <div class="panel-heading">
+                <h3>Islem ekle</h3>
+              </div>
+              <form id="operationForm" class="form">
+                <label>
+                  Islem adi
+                  <input name="name" type="text" required />
+                </label>
+                <label>
+                  Ucret
+                  <input name="cost" type="number" min="0" step="0.01" required />
+                </label>
+                <button class="primary-button" type="submit">Kaydet</button>
+              </form>
+            </section>
+            <section class="panel table-panel">
+              <div class="panel-heading">
+                <h3>Islem listesi</h3>
+              </div>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Islem</th>
+                      <th>Ucret</th>
+                      <th></th>
+                    </tr>
+                  </thead>
+                  <tbody id="operationsTable"></tbody>
+                </table>
+              </div>
+            </section>
+          </div>
+        </section>
+
+        <section class="view" id="appointments">
+          <div class="work-grid">
+            <section class="panel">
+              <div class="panel-heading">
+                <h3>Randevu ekle</h3>
+              </div>
+              <form id="appointmentForm" class="form">
+                <label>
+                  Tarih
+                  <input name="date" type="date" required />
+                </label>
+                <label>
+                  Musteri
+                  <select name="customerId" required></select>
+                </label>
+                <label>
+                  Calisan
+                  <select name="employeeId" required></select>
+                </label>
+                <label>
+                  Islem
+                  <select name="operationId" required></select>
+                </label>
+                <label>
+                  Detay
+                  <textarea name="detail" rows="4" required></textarea>
+                </label>
+                <button class="primary-button" type="submit">Kaydet</button>
+              </form>
+            </section>
+            <section class="panel table-panel">
+              <div class="panel-heading">
+                <h3>Randevu listesi</h3>
+              </div>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Tarih</th>
+                      <th>Musteri</th>
+                      <th>Calisan</th>
+                      <th>Islem</th>
+                      <th>Ucret</th>
+                      <th></th>
+                    </tr>
+                  </thead>
+                  <tbody id="appointmentsTable"></tbody>
+                </table>
+              </div>
+            </section>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="./app.js"></script>
+  </body>
+</html>
