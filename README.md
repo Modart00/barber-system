@@ -91,21 +91,21 @@ The frontend interface was generated with the assistance of OpenAI Codex and int
 
 ### Dashboard
 
-![Dashboard](Display Display.png)
+![Dashboard](Display.png)
 
 
 ### Customers
 
-![Customers](Display Customer.png)
+![Customers](Customer.png)
 
 ### Employees
 
-![Employees](Display Employee.png)
+![Employees](Employee.png)
 
 ### Operations
 
-![Operations](Display Operation.png)
+![Operations](Operation.png)
 
 ### Appointments
 
-![Appointments](Display Appointment.png)
+![Appointments](Appointment.png)
